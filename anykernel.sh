@@ -314,23 +314,22 @@ unset rc snapshot_status
 
 # Check rom type
 is_miui_rom=false
-is_aospa_rom=false
 is_oss_kernel_rom=false
 if [ -f /system/framework/MiuiBooster.jar ]; then
 	is_miui_rom=true
-elif grep -qiE 'aospa|neoteric' /system/build.prop ; then
-	is_aospa_rom=true
 elif [ -f /vendor/bin/hw/android.hardware.ir-service.xiaomi -o -f /vendor/bin/hw/android.hardware.ir-service.lineage ] \
     && [ -f /vendor/bin/sensor-notifier ] \
+    && [ -f /vendor/bin/hw/android.hardware.health-service.qti ] \
+    && ! (strings /vendor/bin/hw/vendor.qti.hardware.display.composer-service | grep -qi xiaomi) \
     && [ -f /vendor/etc/displayconfig/display_id_4630946370515662721.xml ] \
     && [ -f /vendor/etc/displayconfig/display_id_4630946480857061761.xml ]; then
 	is_oss_kernel_rom=true
 fi
 
-if ${is_miui_rom} || ${is_aospa_rom} || ! ${is_oss_kernel_rom} ; then
+if ${is_miui_rom} || ! ${is_oss_kernel_rom} ; then
 	abort "$_LANG_UNSUPPORTED_ROM"
 fi
-unset is_miui_rom is_aospa_rom is_oss_kernel_rom
+unset is_miui_rom is_oss_kernel_rom
 
 [ -f ${home}/Image.7z ] || abort "! $_LANG_CANNOT_FOUND ${home}/Image.7z!"
 ui_print " "
