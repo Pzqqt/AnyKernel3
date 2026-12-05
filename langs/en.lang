@@ -78,10 +78,6 @@ _LANG_SELECT_REAL_BATTERY="Make device show more realistic battery percentage?"
 _LANG_SELECT_REAL_BATTERY_PROMPT_1="This will sometimes make it difficult to charge"
 _LANG_SELECT_REAL_BATTERY_PROMPT_2="the device to 100%."
 
-_LANG_SELECT_FIX_BATTERY_USAGE="Fix battery usage issue?"
-_LANG_SELECT_FIX_BATTERY_USAGE_PROMPT_1="Select Yes if you find that the battery usage data"
-_LANG_SELECT_FIX_BATTERY_USAGE_PROMPT_2="in the system settings is not displayed."
-
 _LANG_SELECT_WIRED_BTN_ALTMODE="Use alternative wired headset buttons mode?"
 _LANG_SELECT_WIRED_BTN_ALTMODE_PROMPT_1="Select Yes if you find that the volume buttons on"
 _LANG_SELECT_WIRED_BTN_ALTMODE_PROMPT_2="your wired headset are not working properly."

@@ -245,11 +245,12 @@ depmod_regen() {
 }
 
 # Check firmware
+is_hyperos_fw=false
+is_hyperos_fw_with_new_adsp2=false
+is_hyperos_fw_with_newer_adsp2=false
 if strings /dev/block/bootdevice/by-name/xbl_config${slot} | grep -q 'led_blink'; then
 	ui_print "$_LANG_HOS_FIRMWARE_DETECTED"
 	is_hyperos_fw=true
-	is_hyperos_fw_with_new_adsp2=false
-	is_hyperos_fw_with_newer_adsp2=false
 	if is_mounted /vendor/firmware_mnt && [ -d /vendor/firmware_mnt/image ]; then
 		modem_mount_path=/vendor/firmware_mnt
 	else
@@ -503,23 +504,10 @@ if keycode_select \
 	qti_battery_charger_mod_options="${qti_battery_charger_mod_options} report_real_capacity=y"
 fi
 
-do_fix_battery_usage=false
-if ${is_oss_kernel_rom}; then
-	do_fix_battery_usage=true
-elif ${is_miui_rom} || ${is_aospa_rom}; then
-	do_fix_battery_usage=false
-elif keycode_select \
-    "$_LANG_SELECT_FIX_BATTERY_USAGE" \
-    " " \
-    "$_LANG_NOTES" \
-    "$_LANG_SELECT_FIX_BATTERY_USAGE_PROMPT_1" \
-    "$_LANG_SELECT_FIX_BATTERY_USAGE_PROMPT_2"; then
-	do_fix_battery_usage=true
-fi
-if ${do_fix_battery_usage}; then
+# QTI health HAL
+if [ -f /vendor/bin/hw/android.hardware.health-service.qti ]; then
 	qti_battery_charger_mod_options="${qti_battery_charger_mod_options} fix_battery_usage=y"
 fi
-unset do_fix_battery_usage
 
 if [ -n "${qti_battery_charger_mod_options}" ]; then
 	qti_battery_charger_mod_options=$(echo "$qti_battery_charger_mod_options" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')
@@ -912,12 +900,15 @@ set_perm 0 0 0644 ${vendor_boot_modules_dir}/*
 
 ${bin}/7za x ${home}/_dtb.7z -o${home}/ || abort "! $_LANG_FAILED_TO_UNPACK _dtb.7z!"
 
-if ${is_oss_kernel_rom}; then
-	mv ${home}/dtbo-1.img ${home}/dtbo.img
-	rm ${home}/dtbo-0.img
-else
+# Display HAL
+if strings /vendor/bin/hw/vendor.qti.hardware.display.composer-service | grep -qi xiaomi; then
+	# Xiaomi prebuilt display HAL
 	mv ${home}/dtbo-0.img ${home}/dtbo.img
 	rm ${home}/dtbo-1.img
+else
+	# OSS display HAL
+	mv ${home}/dtbo-1.img ${home}/dtbo.img
+	rm ${home}/dtbo-0.img
 fi
 
 mkdir ${home}/_dtbs
