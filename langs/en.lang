@@ -23,6 +23,7 @@ _LANG_SUPER_SIZE_LPDUMP="Read by lpdump"
 _LANG_SUPER_SIZE_MISMATCH="Super block device size mismatch!"
 
 # main
+_LANG_KERNEL_VERSION_MISMATCH="Mismatched kernel version:"
 _LANG_MIUI14_FIRMWARE_DETECTED="MIUI14 firmware detected!"
 _LANG_HOS_FIRMWARE_DETECTED="HyperOS firmware detected!"
 _LANG_NEW_ADSP2_FIRMWARE_DETECTED="New adsp2 firmware detected!"

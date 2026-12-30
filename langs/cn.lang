@@ -19,6 +19,7 @@ _LANG_SUPER_SIZE_BLKDEV="Read by blockdev"  # keep
 _LANG_SUPER_SIZE_LPDUMP="Read by lpdump"    # keep
 _LANG_SUPER_SIZE_MISMATCH="super 分区大小不匹配!"
 
+_LANG_KERNEL_VERSION_MISMATCH="不匹配的内核版本:"
 _LANG_MIUI14_FIRMWARE_DETECTED="检测到 MIUI14 固件!"
 _LANG_HOS_FIRMWARE_DETECTED="检测到 HyperOS 固件!"
 _LANG_NEW_ADSP2_FIRMWARE_DETECTED="检测到新版本 adsp2 固件!"
