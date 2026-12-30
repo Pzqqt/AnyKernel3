@@ -44,6 +44,9 @@ if ${BOOTMODE}; then
 	esac
 fi
 
+grep -qE '^Linux version 5\.10\.[[:digit:]]+' /proc/version || \
+	abort "! $_LANG_KERNEL_VERSION_MISMATCH $(cat /proc/version | awk '{print $3}')"
+
 SHA1_STOCK="@SHA1_STOCK@"
 SHA1_KSU="@SHA1_KSU@"
 SHA1_SUSFS="@SHA1_SUSFS@"
